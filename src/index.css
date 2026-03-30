@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette — deep blue semiconductor theme */
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary — deep tech blue */
+    --primary: 224 78% 37%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 217 91% 60%;
+
+    /* Secondary */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    /* Muted */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Accent — cyan tech accent */
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Sidebar — dark navy */
+    --sidebar: 222 47% 11%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-accent: 224 78% 37%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-muted: 217 33% 17%;
+
+    /* Borders & inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 78% 37%;
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(224 78% 37%), hsl(217 91% 60%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(222 47% 11%), hsl(222 47% 8%));
+    --gradient-card-hover: linear-gradient(135deg, hsl(220 20% 97%), hsl(213 31% 96%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.07), 0 2px 4px -2px hsl(222 47% 11% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.08), 0 4px 6px -4px hsl(222 47% 11% / 0.04);
+    --shadow-card: 0 1px 3px 0 hsl(222 47% 11% / 0.06), 0 1px 2px -1px hsl(222 47% 11% / 0.06);
+    --shadow-card-hover: 0 10px 25px -5px hsl(224 78% 37% / 0.1), 0 8px 10px -6px hsl(224 78% 37% / 0.06);
+    --shadow-glow: 0 0 20px hsl(224 78% 37% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.2);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.35);
+  }
+}
+
+@layer components {
+  .sidebar-gradient {
+    background: var(--gradient-sidebar);
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .table-header-bg {
+    background: hsl(var(--primary) / 0.04);
+  }
+
+  .table-row-hover:hover {
+    background: hsl(var(--primary) / 0.02);
+  }
+
+  .badge-brand {
+    background: hsl(224 78% 37% / 0.1);
+    color: hsl(var(--primary));
+  }
+  .badge-odm {
+    background: hsl(160 84% 39% / 0.1);
+    color: hsl(var(--success));
+  }
+  .badge-solution {
+    background: hsl(38 92% 50% / 0.1);
+    color: hsl(var(--warning));
+  }
+  .badge-supplier {
+    background: hsl(280 67% 54% / 0.1);
+    color: hsl(280 67% 54%);
+  }
+  .badge-required {
+    background: hsl(0 84% 60% / 0.1);
+    color: hsl(var(--destructive));
+  }
+  .badge-optional {
+    background: hsl(199 89% 48% / 0.1);
+    color: hsl(var(--info));
+  }
+  .badge-suggested {
+    background: hsl(160 84% 39% / 0.1);
+    color: hsl(var(--success));
+  }
+
+  .editable-cell {
+    @apply cursor-pointer rounded px-2 py-1 transition-colors;
+  }
+  .editable-cell:hover {
+    background: hsl(var(--primary) / 0.04);
+  }
+
+  .stat-card {
+    @apply relative overflow-hidden rounded-lg border p-5;
+    box-shadow: var(--shadow-card);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .stat-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
